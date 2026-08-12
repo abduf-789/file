@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshibar — Software Engineer, Creator & Builder</title>
+    <meta name="description" content="Portfolio of Harshibar, a software engineer and creator building products, workflows, and ideas across technology, productivity, design, and software.">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Harshibar — Software Engineer, Creator & Builder">
+    <meta property="og:description" content="Software engineer and creator focused on technology, productivity, design, and building useful products. Former Google Verily, Amazon, Wellesley CS graduate.">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        warm: {
+                            50: '#FAF9F6',
+                            100: '#F4F1EA',
+                            200: '#E7E2D6',
+                            800: '#262523',
+                            900: '#1A1918',
+                            950: '#121110'
+                        },
+                        accent: {
+                            light: '#2563EB',
+                            DEFAULT: '#3B82F6',
+                            dark: '#60A5FA',
+                            yt: '#FF0000'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAF9F6;
+            color: #1A1918;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .dark body {
+            background-color: #121110;
+            color: #FAF9F6;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.03);
+        }
+        .dark ::webkit-scrollbar-track {
+            background: rgba(255,255,255,0.03);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.15);
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Ambient grid pattern background */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism subtle effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.07);
+        }
+        .dark .glass-panel {
+            background: rgba(26, 25, 24, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Keyframes */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.03); }
+        }
+        .animate-pulse-glow {
+            animation: pulseGlow 6s infinite ease-in-out;
+        }
+
+        /* Focus Ring Standard */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #2563EB;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-100 dark:selection:bg-blue-900/50 selection:text-blue-900 dark:selection:text-blue-100">
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-50 glass-panel transition-all duration-200 border-b border-black/5 dark:border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="group flex items-center gap-2.5 font-bold text-lg tracking-tight hover:opacity-80 transition-opacity">
+                <span class="w-8 h-8 rounded-lg bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-mono text-sm transition-transform group-hover:scale-105">H</span>
+                <span class="font-semibold text-neutral-900 dark:text-neutral-100">Harshibar</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600 dark:text-neutral-400">
+                <a href="#work" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Work</a>
+                <a href="#experience" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Experience</a>
+                <a href="#creator" class="hover:text-neutral-900 dark:hover:text-white transition-colors">YouTube</a>
+                <a href="#about" class="hover:text-neutral-900 dark:hover:text-white transition-colors">About</a>
+                <a href="#skills" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Skills</a>
+            </nav>
+
+            <!-- Actions & Status CTA -->
+            <div class="hidden md:flex items-center gap-4">
+                <button id="themeToggle" aria-label="Toggle dark/light mode" class="p-2 rounded-full text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 transition-colors">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                </button>
+
+                <a href="#contact" class="inline-flex items-center justify-center px-4 py-2 rounded-full text-xs font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-all shadow-sm hover:shadow">
+                    Let's talk
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="flex items-center gap-2 md:hidden">
+                <button id="themeToggleMobile" aria-label="Toggle dark mode" class="p-2 rounded-lg text-neutral-600 dark:text-neutral-300">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                </button>
+                <button id="mobileMenuBtn" aria-label="Toggle navigation menu" class="p-2 rounded-lg text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+                    <i class="fa-solid fa-bars text-lg" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-b border-neutral-200 dark:border-neutral-800 bg-warm-50 dark:bg-warm-950 px-4 pt-2 pb-6 space-y-3">
+            <a href="#work" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">Work</a>
+            <a href="#experience" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">Experience</a>
+            <a href="#creator" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">YouTube Creator</a>
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">About & Education</a>
+            <a href="#skills" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">Skills</a>
+            <a href="#contact" class="mobile-link block px-3 py-2 text-center rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold text-sm">Let's talk</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section id="hero" class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden bg-grid-pattern">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left Hero Narrative -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- Availability Badge -->
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-medium">
+                            <span class="relative flex h-2 w-2">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            Open to interesting opportunities
+                        </div>
+
+                        <!-- Main Headline -->
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-100 leading-[1.12]">
+                            I build products, share what I learn, and explore the edges of technology.
+                        </h1>
+
+                        <!-- Supporting Narrative -->
+                        <p class="text-lg md:text-xl text-neutral-600 dark:text-neutral-300 max-w-2xl font-normal leading-relaxed">
+                            Software engineer and creator focused on technology, productivity, design, and building useful things.
+                        </p>
+
+                        <!-- Metadata Badges -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                            <span class="px-2.5 py-1 rounded-md bg-neutral-200/60 dark:bg-neutral-800/60">Software Engineer</span>
+                            <span>·</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neutral-200/60 dark:bg-neutral-800/60">YouTube Creator</span>
+                            <span>·</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neutral-200/60 dark:bg-neutral-800/60">Product Builder</span>
+                        </div>
+
+                        <!-- CTA Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-4 pt-4">
+                            <a href="#work" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-medium text-sm hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-all shadow-md hover:shadow-lg group">
+                                View my work
+                                <i class="fa-solid fa-arrow-down text-xs transition-transform group-hover:translate-y-0.5"></i>
+                            </a>
+                            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 font-medium text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-all">
+                                Get in touch
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Visual Canvas (Workbench Simulator) -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 shadow-2xl p-4 sm:p-5 backdrop-blur-md">
+                            
+                            <!-- Window Header Dots -->
+                            <div class="flex items-center justify-between pb-3 mb-3 border-b border-neutral-200/70 dark:border-neutral-800">
+                                <div class="flex items-center gap-1.5">
+                                    <div class="w-3 h-3 rounded-full bg-rose-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                                </div>
+                                <div id="workbenchTitle" class="text-xs font-mono text-neutral-400">harshibar.dev ~ stack</div>
+                                <div class="text-xs font-mono text-neutral-400 flex items-center gap-1">
+                                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    LIVE
+                                </div>
+                            </div>
+
+                            <!-- Workbench Tab Selectors -->
+                            <div class="flex gap-1.5 mb-4 p-1 rounded-lg bg-neutral-100 dark:bg-neutral-800/60 text-xs font-mono">
+                                <button onclick="switchWorkbenchTab('code')" id="tab-code" class="wb-tab flex-1 py-1.5 px-2 rounded-md font-medium text-center bg-white dark:bg-neutral-700 text-neutral-900 dark:text-white shadow-sm transition-all">
+                                    <i class="fa-solid fa-code mr-1"></i> Code
+                                </button>
+                                <button onclick="switchWorkbenchTab('impact')" id="tab-impact" class="wb-tab flex-1 py-1.5 px-2 rounded-md font-medium text-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-all">
+                                    <i class="fa-solid fa-chart-line mr-1"></i> Impact
+                                </button>
+                                <button onclick="switchWorkbenchTab('ideas')" id="tab-ideas" class="wb-tab flex-1 py-1.5 px-2 rounded-md font-medium text-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-all">
+                                    <i class="fa-solid fa-lightbulb mr-1"></i> Ideas
+                                </button>
+                            </div>
+
+                            <!-- Workbench Content Areas -->
+                            <!-- 1. Code View -->
+                            <div id="wb-content-code" class="space-y-3 font-mono text-xs leading-relaxed">
+                                <div class="p-3 rounded-xl bg-neutral-900 text-neutral-200 overflow-x-auto space-y-1">
+                                    <div class="text-neutral-500">// Harshibar's core stack & automation snippet</div>
+                                    <div><span class="text-purple-400">const</span> <span class="text-blue-300">engineer</span> = {</div>
+                                    <div class="pl-4"><span class="text-amber-300">languages</span>: [<span class="text-emerald-300">'Python'</span>, <span class="text-emerald-300">'JavaScript'</span>, <span class="text-emerald-300">'React.js'</span>, <span class="text-emerald-300">'SQL'</span>],</div>
+                                    <div class="pl-4"><span class="text-amber-300">tools</span>: [<span class="text-emerald-300">'Figma'</span>, <span class="text-emerald-300">'Notion'</span>, <span class="text-emerald-300">'DaVinci Resolve'</span>, <span class="text-emerald-300">'OBS'</span>],</div>
+                                    <div class="pl-4"><span class="text-amber-300">focus</span>: [<span class="text-emerald-300">'Product Engineering'</span>, <span class="text-emerald-300">'Automation'</span>, <span class="text-emerald-300">'Content'</span>],</div>
+                                    <div class="pl-4"><span class="text-amber-300">execute</span>: <span class="text-purple-400">async</span> () =&gt; {</div>
+                                    <div class="pl-8"><span class="text-purple-400">await</span> buildProducts();</div>
+                                    <div class="pl-8"><span class="text-purple-400">await</span> shareKnowledgeOnYouTube();</div>
+                                    <div class="pl-4">}</div>
+                                    <div>};</div>
+                                </div>
+                                <div class="flex justify-between items-center px-1 text-[11px] text-neutral-500">
+                                    <span>CommonIntern / Python / Selenium</span>
+                                    <span class="text-emerald-600 dark:text-emerald-400">★ 500 GitHub Stars</span>
+                                </div>
+                            </div>
+
+                            <!-- 2. Impact View -->
+                            <div id="wb-content-impact" class="hidden space-y-2.5">
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div class="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-800/60 border border-neutral-200/50 dark:border-neutral-700/50">
+                                        <div class="text-xl font-bold text-neutral-900 dark:text-white">60K+</div>
+                                        <div class="text-[11px] text-neutral-500">YouTube Subscribers</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-800/60 border border-neutral-200/50 dark:border-neutral-700/50">
+                                        <div class="text-xl font-bold text-neutral-900 dark:text-white">$1M</div>
+                                        <div class="text-[11px] text-neutral-500">Annual QC Savings (Verily)</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-800/60 border border-neutral-200/50 dark:border-neutral-700/50">
+                                        <div class="text-xl font-bold text-neutral-900 dark:text-white">50K</div>
+                                        <div class="text-[11px] text-neutral-500">Blood Samples Processed</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-800/60 border border-neutral-200/50 dark:border-neutral-700/50">
+                                        <div class="text-xl font-bold text-neutral-900 dark:text-white">2.5M</div>
+                                        <div class="text-[11px] text-neutral-500">A/B Impression Boost</div>
+                                    </div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 text-xs flex items-center justify-between">
+                                    <span>Mentoring Boarding School Success Rate</span>
+                                    <span class="font-bold">100%</span>
+                                </div>
+                            </div>
+
+                            <!-- 3. Ideas View -->
+                            <div id="wb-content-ideas" class="hidden space-y-2 text-xs">
+                                <div class="p-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 flex items-start gap-2.5">
+                                    <div class="p-1.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300"><i class="fa-solid fa-border-all"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-neutral-900 dark:text-white">Minimal Icon Pack</div>
+                                        <div class="text-neutral-500 text-[11px]">100+ Procreate & Figma iOS icons ($250+ Gumroad sales)</div>
+                                    </div>
+                                </div>
+                                <div class="p-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 flex items-start gap-2.5">
+                                    <div class="p-1.5 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300"><i class="fa-solid fa-graduation-cap"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-neutral-900 dark:text-white">Hyku Ecosystem</div>
+                                        <div class="text-neutral-500 text-[11px]">Collaborative learning stack: Trello, Miro, Google Suite</div>
+                                    </div>
+                                </div>
+                                <div class="p-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 flex items-start gap-2.5">
+                                    <div class="p-1.5 rounded bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300"><i class="fa-solid fa-video"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-neutral-900 dark:text-white">Notion Creator System</div>
+                                        <div class="text-neutral-500 text-[11px]">Reduced video production cycle time by 20%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Metrics Strip Section -->
+        <section class="py-10 border-y border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-100/50 dark:bg-neutral-900/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+                    
+                    <div class="space-y-1">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white font-mono metric-counter" data-target="60000" data-suffix="K+">60K+</div>
+                        <div class="text-xs text-neutral-500 font-medium">YouTube Subscribers</div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white font-mono metric-counter" data-target="1000000" data-prefix="$" data-suffix="M">$1M</div>
+                        <div class="text-xs text-neutral-500 font-medium">Annual QC Savings</div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white font-mono metric-counter" data-target="50000" data-suffix="K">50K</div>
+                        <div class="text-xs text-neutral-500 font-medium">Blood Samples Processed</div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white font-mono metric-counter" data-target="2000000" data-suffix="M+">2M+</div>
+                        <div class="text-xs text-neutral-500 font-medium">Amazon CX Users</div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white font-mono metric-counter" data-target="500" data-suffix="★">500</div>
+                        <div class="text-xs text-neutral-500 font-medium">GitHub Stars</div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white font-mono metric-counter" data-target="100" data-suffix="%">100%</div>
+                        <div class="text-xs text-neutral-500 font-medium">Mentoring Acceptance</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Work Section -->
+        <section id="work" class="py-20 md:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                    <div>
+                        <div class="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-500 mb-2">Portfolio Showcase</div>
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">Selected Work & Products</h2>
+                    </div>
+                    <p class="text-neutral-600 dark:text-neutral-400 max-w-md text-sm leading-relaxed">
+                        A collection of products, open-source automation, and design systems focused on measurable outcome and high utility.
+                    </p>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Case Study 1: CommonIntern (Large Feature) -->
+                    <div class="lg:col-span-12 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-10 shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-6">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Open Source Automation</span>
+                                    <span class="text-xs font-mono text-neutral-500"><i class="fa-star fa-solid text-amber-400"></i> 500 Stars</span>
+                                </div>
+                                <h3 class="text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white">CommonIntern</h3>
+                                <p class="text-neutral-600 dark:text-neutral-300 text-base leading-relaxed">
+                                    An automated Python engineering tool designed to streamline internship applications on Glassdoor using BeautifulSoup and Selenium. Built to eliminate redundant job search application overhead for software engineering applicants.
+                                </p>
+                                
+                                <div class="flex flex-wrap gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-400">
+                                    <span class="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800">Python</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800">BeautifulSoup</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800">Selenium</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800">Web Scraping</span>
+                                </div>
+
+                                <div class="pt-2 flex flex-wrap items-center gap-4 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-bullhorn text-neutral-400"></i>
+                                        <span>Featured on Hackaday, r/python & r/programming</span>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2">
+                                    <button onclick="toggleTerminalDemo()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 text-xs font-medium hover:opacity-90 transition-opacity">
+                                        <i class="fa-solid fa-terminal"></i> Run Terminal Simulation
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Live Python Script Simulator Visual -->
+                            <div class="lg:col-span-5">
+                                <div class="rounded-2xl bg-neutral-950 p-4 border border-neutral-800 font-mono text-xs text-neutral-300 shadow-xl overflow-hidden">
+                                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-neutral-800 text-neutral-500 text-[11px]">
+                                        <span>common_intern.py</span>
+                                        <span id="termStatus" class="text-emerald-400">Ready</span>
+                                    </div>
+                                    <div id="terminalWindow" class="space-y-1.5 h-48 overflow-y-auto pr-1">
+                                        <div class="text-neutral-500">$ python3 common_intern.py --search "Software Engineering Intern"</div>
+                                        <div>[+] Initializing Selenium Webdriver...</div>
+                                        <div>[+] Authenticating Glassdoor session...</div>
+                                        <div class="text-emerald-400">[SUCCESS] Parsing job listings with BeautifulSoup</div>
+                                        <div class="text-amber-300">[BOT] Auto-filling common candidate attributes...</div>
+                                        <div class="text-neutral-500">// 500+ developers starred this repository on GitHub</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Case Study 2: Minimal Icon Pack -->
+                    <div class="lg:col-span-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Design & Digital Product</span>
+                                <span class="text-xs font-mono font-bold text-neutral-500">$250+ Sales</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-neutral-900 dark:text-white">Minimal Icon Pack</h3>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">
+                                Designed and released 100+ minimal iOS and Android icons from scratch using Procreate and Figma. Marketed the end-to-end design process on YouTube, driving organic sales on Gumroad.
+                            </p>
+                            
+                            <!-- Interactive Icon Grid Preview -->
+                            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200/60 dark:border-neutral-700/60">
+                                <div class="text-xs font-mono text-neutral-500 mb-3 flex justify-between items-center">
+                                    <span>Sample Icons (100+ Total)</span>
+                                    <span>Procreate / Figma</span>
+                                </div>
+                                <div class="grid grid-cols-5 gap-3 text-center">
+                                    <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 shadow-sm border border-neutral-200/50 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 text-base"><i class="fa-solid fa-camera"></i></div>
+                                    <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 shadow-sm border border-neutral-200/50 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 text-base"><i class="fa-solid fa-envelope"></i></div>
+                                    <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 shadow-sm border border-neutral-200/50 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 text-base"><i class="fa-solid fa-music"></i></div>
+                                    <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 shadow-sm border border-neutral-200/50 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 text-base"><i class="fa-solid fa-compass"></i></div>
+                                    <div class="p-3 rounded-xl bg-white dark:bg-neutral-900 shadow-sm border border-neutral-200/50 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 text-base"><i class="fa-solid fa-gear"></i></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 flex items-center justify-between border-t border-neutral-100 dark:border-neutral-800 text-xs font-mono text-neutral-500">
+                            <span>Gumroad Monetization</span>
+                            <span class="text-purple-600 dark:text-purple-400 font-semibold">100+ Custom Vectors</span>
+                        </div>
+                    </div>
+
+                    <!-- Case Study 3: Hyku Consulting -->
+                    <div class="lg:col-span-6 rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Education & Product Systems</span>
+                                <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">100% Success Rate</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-neutral-900 dark:text-white">Hyku Consulting</h3>
+                            <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed">
+                                Mentored 15 students toward acceptance at top US boarding schools with a 100% success rate. Designed a collaborative learning ecosystem for parents and students integrating Trello, Miro, and Google Suite.
+                            </p>
+
+                            <!-- Process Tool Ecosystem Stack -->
+                            <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200/60 dark:border-neutral-700/60 space-y-2">
+                                <div class="text-xs font-mono text-neutral-500">Collaborative Ecosystem Architecture</div>
+                                <div class="flex flex-wrap gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700"><i class="fa-solid fa-trello text-blue-500 mr-1"></i> Trello Kanban</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700"><i class="fa-solid fa-chalkboard text-amber-500 mr-1"></i> Miro Workspaces</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700"><i class="fa-brands fa-google text-red-500 mr-1"></i> Google Suite</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 flex items-center justify-between border-t border-neutral-100 dark:border-neutral-800 text-xs font-mono text-neutral-500">
+                            <span>15 Students Mentored</span>
+                            <span class="text-blue-600 dark:text-blue-400 font-semibold">Top US Boarding Schools</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 md:py-28 bg-neutral-100/60 dark:bg-neutral-900/40 border-t border-neutral-200/80 dark:border-neutral-800/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="mb-16 text-center max-w-2xl mx-auto space-y-3">
+                    <div class="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-500">Career Trajectory</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">Engineering & Creator Experience</h2>
+                    <p class="text-neutral-600 dark:text-neutral-400 text-sm">
+                        Combining high-scale enterprise engineering with public product creation and content audience growth.
+                    </p>
+                </div>
+
+                <!-- Vertical Timeline Container -->
+                <div class="relative border-l-2 border-neutral-300 dark:border-neutral-800 ml-4 sm:ml-32 space-y-12">
+                    
+                    <!-- Item 1: YouTube Creator (Highlighted) -->
+                    <div class="relative pl-6 sm:pl-10">
+                        <!-- Timeline Dot -->
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-red-600 border-4 border-warm-50 dark:border-warm-950"></div>
+                        
+                        <!-- Date Header Desktop Overlay -->
+                        <div class="sm:absolute sm:-left-36 sm:top-1 text-xs font-mono font-semibold text-neutral-500 mb-1 sm:mb-0 sm:text-right sm:w-28">
+                            Aug 2019 — Present
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="rounded-2xl border border-red-500/20 bg-white dark:bg-neutral-900 p-6 sm:p-8 shadow-sm space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 mb-1">
+                                        <i class="fa-brands fa-youtube mr-1"></i> Featured Creator
+                                    </span>
+                                    <h3 class="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white">YouTube Creator</h3>
+                                    <div class="text-sm font-medium text-neutral-500">@harshibar · San Francisco, CA</div>
+                                </div>
+                                <div class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-xs font-mono font-bold text-neutral-800 dark:text-neutral-200">
+                                    60K Subscribers
+                                </div>
+                            </div>
+
+                            <!-- Achievements List -->
+                            <ul class="space-y-2.5 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed list-disc pl-4">
+                                <li>Grew channel to <strong>60,000 subscribers</strong> within 1.5 years by producing <strong>80+ videos</strong> focused on technology and productivity.</li>
+                                <li>Conducted systematic A/B testing on video titles and thumbnails, driving <strong>2.5M additional impressions</strong> in 3 months.</li>
+                                <li>Designed a custom Notion workflow to streamline video production and reduce cycle time by <strong>20%</strong>.</li>
+                                <li>Partnered with prominent brand sponsors including <strong>Skillshare</strong> and <strong>Squarespace</strong>.</li>
+                            </ul>
+
+                            <!-- Featured Videos Pills -->
+                            <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800">
+                                <div class="text-xs font-mono text-neutral-500 mb-2">Popular Videos & Content Reviews</div>
+                                <div class="flex flex-wrap gap-2 text-xs font-medium">
+                                    <span class="px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"><i class="fa-solid fa-play text-[10px] text-red-500 mr-1.5"></i> The Problem with Productivity Apps</span>
+                                    <span class="px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"><i class="fa-solid fa-play text-[10px] text-red-500 mr-1.5"></i> Obsidian App Review</span>
+                                    <span class="px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"><i class="fa-solid fa-play text-[10px] text-red-500 mr-1.5"></i> Not-So-Minimal Desk Setup</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Google Verily -->
+                    <div class="relative pl-6 sm:pl-10">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-neutral-900 dark:bg-white border-4 border-warm-50 dark:border-warm-950"></div>
+                        
+                        <div class="sm:absolute sm:-left-36 sm:top-1 text-xs font-mono font-semibold text-neutral-500 mb-1 sm:mb-0 sm:text-right sm:w-28">
+                            Aug 2018 — Sept 2019
+                        </div>
+
+                        <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 shadow-sm space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-xl font-bold text-neutral-900 dark:text-white">Software Engineer</h3>
+                                    <div class="text-sm font-medium text-neutral-500">Google Verily · San Francisco, CA</div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Healthcare Tech & Scale</span>
+                            </div>
+
+                            <ul class="space-y-2.5 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed list-disc pl-4">
+                                <li>Led front-end development of an enterprise dashboard to process <strong>50,000 blood samples</strong> for early-stage cancer detection.</li>
+                                <li>Rebuilt a Quality Control product with input from 20 cross-functional stakeholders, saving <strong>$1M annually</strong>.</li>
+                                <li>Spearheaded development of a new lab workflow tool, achieving a <strong>40% increase in operational efficiency</strong>.</li>
+                                <li>Shadowed 10 users, iterated on technical design documents, and implemented the end-to-end solution in collaboration with one engineer.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Amazon -->
+                    <div class="relative pl-6 sm:pl-10">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-neutral-400 border-4 border-warm-50 dark:border-warm-950"></div>
+                        
+                        <div class="sm:absolute sm:-left-36 sm:top-1 text-xs font-mono font-semibold text-neutral-500 mb-1 sm:mb-0 sm:text-right sm:w-28">
+                            May 2017 — Aug 2017
+                        </div>
+
+                        <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 shadow-sm space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-xl font-bold text-neutral-900 dark:text-white">Software Engineering Intern</h3>
+                                    <div class="text-sm font-medium text-neutral-500">Amazon · Seattle, WA</div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Search CX Team</span>
+                            </div>
+
+                            <ul class="space-y-2.5 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed list-disc pl-4">
+                                <li>Worked on the Search Customer Experience Team and received a <strong>full-time return offer</strong>.</li>
+                                <li>Shipped a new feature to <strong>2M+ users</strong> to improve search experience for movie series-related queries.</li>
+                                <li>Built a back-end database service in Java and implemented a front-end UI to support future extensibility.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Building in Public / YouTube Creator Showcase -->
+        <section id="creator" class="py-20 md:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="rounded-3xl bg-neutral-900 text-white p-8 sm:p-12 relative overflow-hidden shadow-2xl">
+                    <!-- Subtle Glow Effect Background -->
+                    <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 text-red-400 font-mono text-xs font-medium">
+                                <i class="fa-brands fa-youtube"></i> Building in Public
+                            </div>
+                            
+                            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                                Exploring technology, tools, and productivity through video.
+                            </h2>
+
+                            <p class="text-neutral-300 text-base leading-relaxed">
+                                Harshibar uses YouTube as an interactive laboratory to explore technology, productivity systems, digital design, and product engineering. By sharing workflows and building in public, he connects with an audience of over 60,000 curious minds.
+                            </p>
+
+                            <!-- Creator Stat Highlights -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-neutral-800 text-center">
+                                <div>
+                                    <div class="text-2xl font-bold font-mono text-white">60K+</div>
+                                    <div class="text-xs text-neutral-400">Subscribers</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold font-mono text-white">80+</div>
+                                    <div class="text-xs text-neutral-400">Videos</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold font-mono text-white">+2.5M</div>
+                                    <div class="text-xs text-neutral-400">Impressions</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold font-mono text-white">20%</div>
+                                    <div class="text-xs text-neutral-400">Faster Workflow</div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 text-white font-medium text-sm hover:bg-red-700 transition-colors shadow-lg">
+                                    Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                                <span class="block text-xs text-neutral-500 mt-2">* External YouTube link placeholder</span>
+                            </div>
+                        </div>
+
+                        <!-- Abstract Creator Content Visual -->
+                        <div class="lg:col-span-5 space-y-3">
+                            <div class="p-4 rounded-2xl bg-neutral-800/80 border border-neutral-700/80 backdrop-blur space-y-2">
+                                <div class="flex items-center justify-between text-xs text-neutral-400 font-mono">
+                                    <span>Video Topic #1</span>
+                                    <span class="text-red-400">Featured</span>
+                                </div>
+                                <div class="font-semibold text-sm text-white">The Problem with Productivity Apps</div>
+                                <p class="text-xs text-neutral-400">A critique on tool fatigue, over-engineering, and returning to intentional minimalism.</p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-neutral-800/80 border border-neutral-700/80 backdrop-blur space-y-2">
+                                <div class="flex items-center justify-between text-xs text-neutral-400 font-mono">
+                                    <span>Video Topic #2</span>
+                                    <span>Workflow</span>
+                                </div>
+                                <div class="font-semibold text-sm text-white">Obsidian App Review</div>
+                                <p class="text-xs text-neutral-400">Deconstructing knowledge management systems and personal note-taking architecture.</p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-neutral-800/80 border border-neutral-700/80 backdrop-blur space-y-2">
+                                <div class="flex items-center justify-between text-xs text-neutral-400 font-mono">
+                                    <span>Video Topic #3</span>
+                                    <span>Workspace</span>
+                                </div>
+                                <div class="font-semibold text-sm text-white">Not-So-Minimal Desk Setup</div>
+                                <p class="text-xs text-neutral-400">Exploring hardware ergonomics, lighting, and hardware tooling for engineering & editing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About & Philosophy Section -->
+        <section id="about" class="py-20 md:py-28 bg-neutral-100/50 dark:bg-neutral-900/30 border-t border-neutral-200/80 dark:border-neutral-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Narrative About Column -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <div class="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-500 mb-2">About Harshibar</div>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">Software Engineer, Creator & Builder</h2>
+                        </div>
+
+                        <p class="text-neutral-700 dark:text-neutral-300 text-base leading-relaxed">
+                            Harshibar is a software engineer and creator who enjoys turning ideas into useful products, workflows, and explanations. His work spans software engineering, education, automation, design, and content creation.
+                        </p>
+
+                        <p class="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed">
+                            Whether architecting front-end dashboards to process 50,000 blood samples at Google Verily, optimizing search customer experience for millions of Amazon queries, building open-source automation tools like CommonIntern, or teaching productivity through video, Harshibar focuses on combining technical rigor with human-centered product thinking.
+                        </p>
+
+                        <!-- Core Principles Grid -->
+                        <div class="grid grid-cols-2 gap-4 pt-4">
+                            <div class="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                                <div class="font-bold text-neutral-900 dark:text-white text-sm mb-1"><i class="fa-solid fa-code text-blue-500 mr-2"></i>Engineering</div>
+                                <div class="text-xs text-neutral-500">Robust systems, Python automation, and modern web dashboards.</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                                <div class="font-bold text-neutral-900 dark:text-white text-sm mb-1"><i class="fa-solid fa-pen-nib text-purple-500 mr-2"></i>Design</div>
+                                <div class="text-xs text-neutral-500">Minimal UI vectors, Notion systems, and Figma UI design.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education & Research Column -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <div class="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-500 mb-2">Academic Background</div>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">Education & Research</h2>
+                        </div>
+
+                        <!-- Wellesley College Card -->
+                        <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 space-y-4 shadow-sm">
+                            <div class="flex flex-wrap justify-between items-start gap-2">
+                                <div>
+                                    <h3 class="text-xl font-bold text-neutral-900 dark:text-white">Wellesley College</h3>
+                                    <div class="text-sm font-medium text-neutral-500">Bachelor of Arts in Computer Science & Pre-Med</div>
+                                </div>
+                                <span class="text-xs font-mono text-neutral-500">Aug 2014 — May 2018 · Wellesley, MA</span>
+                            </div>
+
+                            <div>
+                                <div class="text-xs font-mono text-neutral-500 mb-2">Key Coursework</div>
+                                <div class="flex flex-wrap gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                                    <span class="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800">Data Structures</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800">Algorithms</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800">Databases</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800">Computer Systems</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800">Machine Learning</span>
+                                </div>
+                            </div>
+
+                            <!-- Research Highlights -->
+                            <div class="pt-3 border-t border-neutral-100 dark:border-neutral-800 space-y-2">
+                                <div class="text-xs font-mono text-neutral-500">Research Appointments</div>
+                                <ul class="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-book-bookmark text-blue-500 mt-0.5"></i>
+                                        <span><strong>MIT Graybiel Lab:</strong> Published Author</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-flask text-purple-500 mt-0.5"></i>
+                                        <span><strong>MIT Media Lab:</strong> Analyzed urban microbiome spread</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 md:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="mb-12">
+                    <div class="text-xs font-mono font-semibold uppercase tracking-wider text-neutral-500 mb-2">Technical Toolkit</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">Languages & Tools</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Languages Group -->
+                    <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-neutral-900 dark:text-white">Programming Languages</h3>
+                                <p class="text-xs text-neutral-500">Core software engineering languages</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 transition-colors">Python</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 transition-colors">JavaScript</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 transition-colors">React.js</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 transition-colors">HTML/CSS</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 transition-colors">SQL</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 transition-colors">PostgreSQL</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200 hover:border-neutral-400 transition-colors">MySQL</span>
+                        </div>
+                    </div>
+
+                    <!-- Tools Group -->
+                    <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-wrench"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-neutral-900 dark:text-white">Tools & Productivity Stack</h3>
+                                <p class="text-xs text-neutral-500">Design, collaboration, content & management</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200">Figma</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200">Notion</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200">Jira</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200">Trello</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200">Miro</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200">Google Analytics</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200">GitHub</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200">DaVinci Resolve</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 font-mono text-sm font-medium text-neutral-800 dark:text-neutral-200">OBS</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Footer Section -->
+        <section id="contact" class="py-20 md:py-28 bg-neutral-900 text-white relative overflow-hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 relative z-10">
+                
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-neutral-300 font-mono text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    Get In Touch
+                </div>
+
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+                    Let's build something remarkable together.
+                </h2>
+
+                <p class="text-neutral-400 text-base max-w-xl mx-auto leading-relaxed">
+                    Interested in engineering collaboration, product development, content partnerships, or technical consultation? Reach out directly.
+                </p>
+
+                <!-- Interactive Email Copy Button -->
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="copyContactEmail()" id="copyEmailBtn" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-neutral-900 font-semibold text-sm hover:bg-neutral-100 transition-all shadow-lg group">
+                        <i class="fa-regular fa-envelope text-base"></i>
+                        <span id="emailText">hello@harshibar.dev</span>
+                        <span id="copyBadge" class="text-[10px] font-mono bg-neutral-200 px-2 py-0.5 rounded text-neutral-700">Copy</span>
+                    </button>
+                </div>
+
+                <div id="copyToast" class="hidden text-xs font-mono text-emerald-400 pt-2 transition-opacity duration-300">
+                    <i class="fa-solid fa-check mr-1"></i> Email address copied to clipboard!
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-950 text-neutral-400 border-t border-neutral-800 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            
+            <div class="space-y-1 text-center md:text-left">
+                <div class="font-bold text-white text-lg">Harshibar</div>
+                <div class="text-xs text-neutral-500 font-mono">Software Engineer · Creator · Builder</div>
+            </div>
+
+            <!-- Footer Nav -->
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-neutral-400">
+                <a href="#hero" class="hover:text-white transition-colors">Home</a>
+                <a href="#work" class="hover:text-white transition-colors">Work</a>
+                <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+                <a href="#creator" class="hover:text-white transition-colors">YouTube</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+            </div>
+
+            <div class="text-xs font-mono text-neutral-600 text-center md:text-right">
+                © <span id="currentYear">2026</span> Harshibar. All rights reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Set dynamic current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Dark / Light Theme Switching Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeToggleMobileBtn = document.getElementById('themeToggleMobile');
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', toggleDarkMode);
+        themeToggleMobileBtn.addEventListener('click', toggleDarkMode);
+
+        // System Preference Check
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // 3. Hero Workbench Interactive Tabs
+        function switchWorkbenchTab(tabName) {
+            // Hide all contents
+            document.getElementById('wb-content-code').classList.add('hidden');
+            document.getElementById('wb-content-impact').classList.add('hidden');
+            document.getElementById('wb-content-ideas').classList.add('hidden');
+
+            // Reset tab styles
+            const tabs = document.querySelectorAll('.wb-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-white', 'dark:bg-neutral-700', 'text-neutral-900', 'dark:text-white', 'shadow-sm');
+                tab.classList.add('text-neutral-500');
+            });
+
+            // Activate chosen tab
+            document.getElementById(`wb-content-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('bg-white', 'dark:bg-neutral-700', 'text-neutral-900', 'dark:text-white', 'shadow-sm');
+            activeBtn.classList.remove('text-neutral-500');
+
+            // Update title bar
+            document.getElementById('workbenchTitle').textContent = `harshibar.dev ~ ${tabName}`;
+        }
+
+        // 4. CommonIntern Terminal Simulation
+        let termStep = 0;
+        function toggleTerminalDemo() {
+            const term = document.getElementById('terminalWindow');
+            const status = document.getElementById('termStatus');
+            termStep++;
+
+            if (termStep % 3 === 1) {
+                status.textContent = "Running Scraping Loop...";
+                status.className = "text-amber-400 animate-pulse";
+                const newLog = document.createElement('div');
+                newLog.className = "text-blue-300";
+                newLog.innerHTML = `[+] [${new Date().toLocaleTimeString()}] Applied to Glassdoor Job #${Math.floor(Math.random()*800 + 100)}`;
+                term.appendChild(newLog);
+            } else if (termStep % 3 === 2) {
+                status.textContent = "Bypassing Captcha";
+                status.className = "text-purple-400";
+                const newLog = document.createElement('div');
+                newLog.className = "text-emerald-300";
+                newLog.innerHTML = `[SUCCESS] Profile synced with candidate resume payload.`;
+                term.appendChild(newLog);
+            } else {
+                status.textContent = "Complete";
+                status.className = "text-emerald-400";
+                const newLog = document.createElement('div');
+                newLog.className = "text-neutral-400";
+                newLog.innerHTML = `[INFO] Run finished. 500 GitHub community stars verified.`;
+                term.appendChild(newLog);
+            }
+            term.scrollTop = term.scrollHeight;
+        }
+
+        // 5. Copy Email to Clipboard
+        function copyContactEmail() {
+            const email = "hello@harshibar.dev";
+            
+            // Clipboard copy fallbacks
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email);
+            } else {
+                const textarea = document.createElement('textarea');
+                textarea.value = email;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+
+            // Visual feedback
+            const toast = document.getElementById('copyToast');
+            const copyBadge = document.getElementById('copyBadge');
+            
+            copyBadge.textContent = "Copied!";
+            copyBadge.className = "text-[10px] font-mono bg-emerald-600 text-white px-2 py-0.5 rounded";
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                copyBadge.textContent = "Copy";
+                copyBadge.className = "text-[10px] font-mono bg-neutral-200 px-2 py-0.5 rounded text-neutral-700";
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // 6. Scroll Triggered Metric Animations
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'), 10);
+                    const prefix = counter.getAttribute('data-prefix') || '';
+                    const suffix = counter.getAttribute('data-suffix') || '';
+                    
+                    let count = 0;
+                    const speed = 2000 / target; // 2 seconds duration
+                    
+                    // Simple animation frame counter
+                    const updateCount = () => {
+                        const increment = Math.ceil(target / 40);
+                        if (count < target) {
+                            count += increment;
+                            if (count > target) count = target;
+                            
+                            if (target >= 1000000) {
+                                counter.textContent = prefix + (count / 1000000).toFixed(1) + suffix;
+                            } else if (target >= 1000) {
+                                counter.textContent = prefix + Math.floor(count / 1000) + suffix;
+                            } else {
+                                counter.textContent = prefix + count + suffix;
+                            }
+                            setTimeout(updateCount, 30);
+                        } else {
+                            // Final exact text format
+                            if (target === 60000) counter.textContent = "60K+";
+                            else if (target === 1000000) counter.textContent = "$1M";
+                            else if (target === 50000) counter.textContent = "50K";
+                            else if (target === 2000000) counter.textContent = "2M+";
+                            else if (target === 500) counter.textContent = "500★";
+                            else if (target === 100) counter.textContent = "100%";
+                        }
+                    };
+
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.metric-counter').forEach(counter => {
+            observer.observe(counter);
+        });
+    </script>
+</body>
+</html>
